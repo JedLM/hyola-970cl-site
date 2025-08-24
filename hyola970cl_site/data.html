@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data & Research — Hyola 970CL</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/scripts.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <nav class="topnav">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Canola_field.jpg" alt="Canola">
+        <span>Hyola® 970CL</span>
+      </div>
+      <div class="links">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="overview.html">Crop Overview</a>
+        <a data-nav href="climate.html">Climate & Suitability</a>
+        <a data-nav href="pests.html">Pests & Diseases</a>
+        <a data-nav href="markets.html">Yield & Markets</a>
+        <a data-nav href="data.html">Data & Research</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<head></head>
+<section class="container">
+  <div class="breadcrumbs"><a href="index.html">Home</a> / Data & Research</div>
+  <h2>Data & Research</h2>
+  <p>This page collates trial-like example datasets and renders them with charts. Replace figures with your local NVT or farm records as needed.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Yield by Rainfall Zone (Example)</h3>
+      <canvas id="yieldChart" height="220"></canvas>
+    </div>
+    <div class="card">
+      <h3>Oil % by Variety (Example)</h3>
+      <canvas id="oilChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <h3>Download & Sources</h3>
+    <ul>
+      <li>GRDC GrowNotes: Canola (South/West)</li>
+      <li>Pacific Seeds Hyola 970CL product page & technotes</li>
+      <li>NVT Online: canola variety performance</li>
+      <li>ABARES/AOF: price & industry stats</li>
+    </ul>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const yieldCtx = document.getElementById('yieldChart').getContext('2d');
+new Chart(yieldCtx,{
+  type:'bar',
+  data:{
+    labels:['High RF','Medium RF','Low RF'],
+    datasets:[{label:'t/ha', data:[3.8,2.7,2.1]}]
+  },
+  options:{plugins:{legend:{display:false},title:{display:true,text:'Hyola 970CL — Avg Yield by Rainfall Zone'}},responsive:true}
+});
+const oilCtx = document.getElementById('oilChart').getContext('2d');
+new Chart(oilCtx,{
+  type:'line',
+  data:{
+    labels:['Hyola 970CL','Phoenix CL','ATR Bonito'],
+    datasets:[{label:'Oil %', data:[47,45,44]}]
+  },
+  options:{plugins:{legend:{display:false},title:{display:true,text:'Oil Content by Variety'}},responsive:true}
+});
+</script>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid cols-3">
+      <div>
+        <div class="kicker">Hyola® 970CL</div>
+        <p>Dual-purpose Clearfield® winter canola for Australian mixed farming systems.</p>
+      </div>
+      <div>
+        <div class="kicker">Quick Links</div>
+        <div class="links">
+          <a href="overview.html">Overview</a>
+          <a href="climate.html">Climate</a>
+          <a href="pests.html">Pests</a>
+          <a href="markets.html">Markets</a>
+          <a href="data.html">Research</a>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">References</div>
+        <p>See each page for detailed sources (GRDC, NVT, Pacific Seeds, ABARES, AOF).</p>
+      </div>
+    </div>
+    <hr>
+    <p>&copy; 2025 Hyola 970CL Info Site — Student project</p>
+  </div>
+</footer>
+</body>
+</html>
